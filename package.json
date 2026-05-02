@@ -1,0 +1,17 @@
+{
+  "name": "ascii-generator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ASCII text art generator with online semantic search",
+  "engines": {
+    "node": ">=18"
+  },
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0"
+  }
+}

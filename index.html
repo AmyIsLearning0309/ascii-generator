@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ASCII Text Art Generator</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="flow" data-screen="welcome" id="flowRoot">
+      <section class="screen is-active" data-screen="welcome">
+        <div class="panel frame-center">
+          <h1>Welcome</h1>
+          <p class="subtitle">Click the white button to continue.</p>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="nameInput">
+        <div class="panel frame-center">
+          <h1>Enter Your Name</h1>
+          <p class="subtitle">
+            Rotate the encoder to choose a letter. Click the white button once to select the letter and double tap to confirm your name.
+            Green button deletes the letter.
+          </p>
+          <p id="nameDisplay" class="typed-name">_</p>
+          <div id="nameKeyboard" class="name-keyboard"></div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="greetingGuide">
+        <div class="panel">
+          <h1 id="greetingTitle">Hi there!</h1>
+          <p class="subtitle">Forward a conversation to the number using these three steps.</p>
+          <div class="guide-steps">
+            <article class="guide-card">
+              <h2>Step 1</h2>
+              <p>Select a conversation in iMessage.</p>
+            </article>
+            <article class="guide-card">
+              <h2>Step 2</h2>
+              <p>Long press and choose Forward.</p>
+            </article>
+            <article class="guide-card">
+              <h2>Step 3</h2>
+              <p>Send to <strong id="smsNumber">loading...</strong>.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="conversationReceived">
+        <div class="panel frame-center">
+          <h1>Conversation Received</h1>
+          <div class="sms-box">
+            <p class="subtitle sms-title">Text your material to <strong id="smsNumberMirror">loading...</strong></p>
+            <p id="smsStatus" class="subtitle">Waiting for incoming SMS...</p>
+            <pre id="smsPreview" class="sms-preview">No SMS text received yet.</pre>
+          </div>
+          <p class="subtitle">Use white button one tap to process.</p>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="loading">
+        <div class="panel frame-center">
+          <h1>Loading</h1>
+          <div class="pixel-loader" aria-hidden="true"></div>
+          <p id="matchMeta" class="meta">Analyzing conversation...</p>
+          <p id="llmMeta" class="meta">LLM keyword: n/a | Source: n/a</p>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="optionSelect">
+        <div class="layout">
+          <section class="panel controls">
+            <h1>Incoming Material</h1>
+            <div class="sms-box">
+              <p class="subtitle sms-title">Text your material to <strong id="smsNumberPanel">loading...</strong></p>
+              <p id="smsStatusPanel" class="subtitle">Waiting for incoming SMS...</p>
+            </div>
+            <p class="subtitle">Rotate encoder to move option focus. White button one tap selects.</p>
+          </section>
+          <section class="panel output">
+            <h2>Online Options</h2>
+            <div id="onlineOptionCards" class="option-cards"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="editor">
+        <div class="layout">
+          <section class="panel controls editor-panel">
+            <h1>Controls</h1>
+            <p id="editorFocusLegend" class="editor-focus-legend" aria-live="polite"></p>
+            <div id="editorSlotsRoot" class="editor-slots">
+              <label class="editor-slot">
+                <span class="editor-slot-label">Output width</span>
+                <input id="outputWidth" type="range" min="20" max="260" value="140" />
+                <span class="editor-slot-value"><output id="outputWidthValue">140</output> chars</span>
+              </label>
+              <label class="editor-slot">
+                <span class="editor-slot-label">Contrast</span>
+                <input id="artifactContrast" type="range" min="0" max="200" value="100" />
+                <span class="editor-slot-value"><output id="artifactContrastValue">100%</output></span>
+              </label>
+              <div class="editor-slot-row editor-slot-row--pair">
+                <label class="editor-slot editor-slot--half editor-slot--row">
+                  <input id="invertColors" type="checkbox" />
+                  <span class="editor-slot-label">Invert colors</span>
+                </label>
+                <div class="editor-slot editor-slot--half editor-slot--button">
+                  <button id="viewModeBtn" type="button">Switch to Styled</button>
+                </div>
+              </div>
+              <div class="editor-slot editor-slot--charset">
+                <span class="editor-slot-label">Character set</span>
+                <div class="charset-cycle">
+                  <span class="charset-cycle-arrow" aria-hidden="true">&#8592;</span>
+                  <button type="button" id="charsetCycleBtn" class="charset-cycle-btn">
+                    <span id="charsetPresetLabel">Standard</span>
+                  </button>
+                  <span class="charset-cycle-arrow" aria-hidden="true">&#8594;</span>
+                </div>
+                <p class="charset-cycle-hint">Use &#8592; / &#8594; to switch preset when this row is selected</p>
+              </div>
+              <div class="editor-slot editor-slot--button">
+                <button id="downloadBtn" type="button">Download .txt</button>
+              </div>
+              <div class="editor-slot editor-slot--button">
+                <button id="backToOptionsBtn" type="button">Back to artwork options</button>
+              </div>
+            </div>
+            <ul class="subtitle editor-keyboard-help">
+              <li>Rotate encoder to move highlight and adjust values.</li>
+              <li>White button one tap activates selected item; white button double tap downloads or advances.</li>
+              <li>Green button one tap deletes when applicable; green button double tap returns to options.</li>
+            </ul>
+          </section>
+          <section class="panel output">
+            <h2>ASCII Preview</h2>
+            <pre id="asciiOutput"></pre>
+          </section>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="printing">
+        <div class="panel frame-center">
+          <h1>Printing</h1>
+          <div class="printer">
+            <div class="printer-head"></div>
+            <div class="printer-paper"></div>
+          </div>
+          <p class="subtitle">Preparing your ASCII text file...</p>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="complete">
+        <div class="panel frame-center">
+          <h1>Conversation Completed</h1>
+          <p class="subtitle">Your ASCII is downloaded. White button one tap starts again.</p>
+        </div>
+      </section>
+    </main>
+
+    <fieldset id="onlineOptions" class="hidden" aria-hidden="true">
+      <legend>Online options</legend>
+      <label class="online-option"><input type="radio" name="onlineOption" value="0" /><span id="onlineOptionLabel0">Option 1</span></label>
+      <label class="online-option"><input type="radio" name="onlineOption" value="1" /><span id="onlineOptionLabel1">Option 2</span></label>
+      <label class="online-option"><input type="radio" name="onlineOption" value="2" /><span id="onlineOptionLabel2">Option 3</span></label>
+      <label class="online-option"><input type="radio" name="onlineOption" value="3" /><span id="onlineOptionLabel3">Option 4</span></label>
+    </fieldset>
+    <canvas id="renderCanvas" aria-hidden="true"></canvas>
+    <script src="./ascii-library.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
